@@ -22,10 +22,16 @@ class AuthController extends Controller
             'name' => 'required|max:255',
             'username' => 'required|alpha_num|min:3|max:30|unique:users,username',
             'email' => 'required|email|unique:users',
-            'password' => 'required|min:6|confirmed',
+            'password' => [
+                'required',
+                'min:6',
+                'confirmed',
+                'regex:/^(?=.*[a-zA-Z])(?=.*\d).+$/',
+            ],
         ], [
             'username.unique' => 'Этот ник уже занят. Придумайте другой.',
             'email.unique' => 'Этот email уже зарегистрирован.',
+            'password.regex' => 'Пароль должен содержать хотя бы одну букву и одну цифру.',
         ]);
 
         $user = User::create([

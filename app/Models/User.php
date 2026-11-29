@@ -19,6 +19,7 @@ class User extends Authenticatable
         'cover',
         'bio',
         'is_subscribed',
+        'is_admin',
     ];
 
     protected $hidden = [
@@ -31,24 +32,22 @@ class User extends Authenticatable
         return [
             'password' => 'hashed',
             'is_subscribed' => 'boolean',
+            'is_admin' => 'boolean',
         ];
     }
 
     // ===== СВЯЗИ =====
 
-    // Посты пользователя
     public function posts()
     {
         return $this->hasMany(Post::class);
     }
 
-    // Подписчики (кто подписан на меня)
     public function followers()
     {
         return $this->belongsToMany(User::class, 'followers', 'user_id', 'follower_id');
     }
 
-    // Подписки (на кого подписан я)
     public function following()
     {
         return $this->belongsToMany(User::class, 'followers', 'follower_id', 'user_id');
@@ -58,6 +57,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(Comment::class);
     }
+
     public function likes()
     {
         return $this->belongsToMany(Post::class, 'post_likes')->withTimestamps();
