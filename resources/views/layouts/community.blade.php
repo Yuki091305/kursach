@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>@yield('title', 'Coelesti — Сообщество')</title>
+    <title>@yield('title', 'Coelesli — Сообщество')</title>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/community.css">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -29,10 +29,12 @@
         <button class="burger" id="burgerBtn" aria-label="Меню">
             <span></span><span></span><span></span>
         </button>
-        <a href="/" class="ch-logo">COELESTI</a>
+        <a href="/" class="ch-logo">COELESLI</a>
     </div>
 
-    <input type="text" class="ch-search" placeholder="Поиск по coelesti">
+    <form method="GET" action="/community" class="search-form">
+        <input type="text" name="hashtag" placeholder="Поиск по хэштегам..." value="{{ request('hashtag') }}">
+    </form>
 
     <div class="ch-right">
         @guest

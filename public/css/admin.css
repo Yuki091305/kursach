@@ -1,0 +1,387 @@
+/* ===== АДМИН-ПАНЕЛЬ: LAYOUT ===== */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f5f7fa;
+}
+
+/* Боковое меню */
+.admin-sidebar {
+    width: 260px;
+    background-color: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.admin-logo {
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-logo-link {
+    font-family: 'LavishlyFont', serif;
+    font-size: 24px;
+    color: #5C6B9E;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.admin-badge {
+    background-color: #5C6B9E;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.admin-nav {
+    flex: 1;
+    padding: 15px 0;
+}
+
+.admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    color: #1a1a2e;
+    text-decoration: none;
+    font-size: 15px;
+    transition: background-color 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.admin-nav-item:hover {
+    background-color: #f0f0f5;
+}
+
+.admin-nav-item.active {
+    background-color: #f0f0f5;
+    border-left-color: #5C6B9E;
+    font-weight: bold;
+}
+
+.admin-nav-icon {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+}
+
+.admin-sidebar-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.admin-back-link {
+    color: #5C6B9E;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.admin-back-link:hover {
+    text-decoration: underline;
+}
+
+/* Основной контент */
+.admin-main {
+    flex: 1;
+    margin-left: 260px;
+    padding: 30px 40px;
+}
+
+/* ===== АДМИН: ЗАГОЛОВОК СТРАНИЦЫ ===== */
+.admin-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.admin-page-title {
+    font-family: 'LavireFont', serif;
+    font-size: 32px;
+    color: #1a1a2e;
+    margin: 0;
+}
+
+.admin-page-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* ===== АДМИН: КНОПКИ ===== */
+.btn-admin {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-admin-primary {
+    background-color: #5C6B9E;
+    color: white;
+}
+
+.btn-admin-primary:hover {
+    background-color: #2a2a4a;
+}
+
+.btn-admin-danger {
+    background-color: #f3d3d3;
+    color: #8a2b2b;
+}
+
+.btn-admin-danger:hover {
+    background-color: #e8b4b4;
+}
+
+.btn-admin-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.btn-admin-success:hover {
+    background-color: #b8d8c0;
+}
+
+.btn-admin-secondary {
+    background-color: #DDE0EC;
+    color: #1a1a2e;
+}
+
+.btn-admin-secondary:hover {
+    background-color: #B8C4E0;
+}
+
+/* ===== АДМИН: ТАБЛИЦА ===== */
+.admin-table-wrapper {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table thead {
+    background-color: #f8f9fa;
+}
+
+.admin-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: bold;
+    color: #5C6B9E;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.admin-table td {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #1a1a2e;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+.admin-table .avatar-cell {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.admin-table .actions-cell {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.admin-table .btn-icon {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.btn-icon-edit {
+    background-color: #DDE0EC;
+    color: #5C6B9E;
+}
+
+.btn-icon-edit:hover {
+    background-color: #B8C4E0;
+}
+
+.btn-icon-delete {
+    background-color: #f3d3d3;
+    color: #8a2b2b;
+}
+
+.btn-icon-delete:hover {
+    background-color: #e8b4b4;
+}
+
+.btn-icon-view {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.btn-icon-view:hover {
+    background-color: #b8d8c0;
+}
+
+/* ===== АДМИН: СТАТИСТИКА ===== */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.admin-stat-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    background-color: #DDE0EC;
+}
+
+.admin-stat-info h3 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    color: #5C6B9E;
+    font-weight: normal;
+}
+
+.admin-stat-info p {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+    color: #1a1a2e;
+}
+
+/* ===== АДМИН: ФОРМЫ ===== */
+.admin-form {
+    background-color: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 25px;
+}
+
+.admin-form-row {
+    margin-bottom: 20px;
+}
+
+.admin-form-row label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #1a1a2e;
+}
+
+.admin-form-row input,
+.admin-form-row textarea,
+.admin-form-row select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DDE0EC;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.admin-form-row input:focus,
+.admin-form-row textarea:focus,
+.admin-form-row select:focus {
+    outline: none;
+    border-color: #5C6B9E;
+}
+
+/* ===== АДМИН: СООБЩЕНИЯ ===== */
+.admin-message {
+    padding: 14px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.admin-message-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #b8d8c0;
+}
+
+.admin-message-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f3d3d3;
+}
+
+/* ===== АДМИН: ПУСТОЕ СОСТОЯНИЕ ===== */
+.admin-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #5C6B9E;
+}
+
+.admin-empty-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.admin-empty-text {
+    font-size: 16px;
+    margin-bottom: 20px;
+}

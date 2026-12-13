@@ -32,9 +32,10 @@ a {
 .header {
     background-color: #5C6B9E;
     padding: 15px 40px;
-    display: flex;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
-    justify-content: space-between;
+    gap: 30px;
     position: relative;
     z-index: 100;
 }
@@ -44,6 +45,69 @@ a {
     font-size: 35px;
     letter-spacing: 3px;
     color: #1a1a2e;
+}
+
+/* ===== ХЕДЕР ===== */
+.community-header {
+    background-color: #5C6B9E;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 100;
+}
+
+.ch-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.ch-logo {
+    font-family: 'LavishlyFont', serif;
+    font-size: 35px;
+    letter-spacing: 3px;
+    color: #1a1a2e;
+    text-decoration: none;
+}
+
+.ch-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+/* Поисковая строка — строго по центру хедера */
+.search-form {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-form input {
+    width: 100%;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-family: inherit;
+    background-color: #DDE0EC;
+    color: #1a1a2e;
+    box-sizing: border-box;
+}
+
+.search-form input::placeholder {
+    color: #5C6B9E;
+}
+
+.search-form input:focus {
+    outline: 2px solid #B8C4E0;
 }
 
 .nav-menu {
@@ -420,11 +484,10 @@ a {
 .history-page {
     background-color: #F8F4F0;
     padding: 40px 60px 60px;
-    max-width: 1200px;       /* ← ограничение ширины */
-    margin: 0 auto;          /* ← центрирование */
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-/* Заголовки секций */
 .section-title {
     font-family: 'LavireFont', serif;
     font-size: 42px;
@@ -448,7 +511,6 @@ a {
     margin-top: 20px;
 }
 
-/* Вводный текст */
 .intro-text {
     text-align: center;
     font-size: 18px;
@@ -458,7 +520,6 @@ a {
     color: #1a1a2e;
 }
 
-/* Блок с картинкой и текстом */
 .content-block {
     display: flex;
     gap: 40px;
@@ -471,7 +532,7 @@ a {
 }
 
 .content-image {
-    flex: 0 0 400px;         /* ← увеличил ширину картинок */
+    flex: 0 0 400px;
 }
 
 .content-image img {
@@ -503,9 +564,8 @@ a {
     color: #2a2a4a;
 }
 
-/* Цветной информационный блок (голубой) */
 .info-block {
-    background-color: #DDE0EC;   /* ← голубой цвет */
+    background-color: #DDE0EC;
     padding: 30px 40px;
     border-radius: 12px;
     margin: 40px 0;
@@ -526,7 +586,6 @@ a {
     color: #2a2a4a;
 }
 
-/* Просто текстовый блок */
 .text-block {
     font-size: 16px;
     line-height: 1.7;
@@ -542,7 +601,6 @@ a {
     margin-bottom: 0;
 }
 
-/* Сетка картинок для анимации */
 .animation-grid {
     flex: 0 0 280px;
     display: flex;
@@ -567,7 +625,6 @@ a {
     font-style: italic;
 }
 
-/* ===== ГАЛЕРЕЯ ИЗ 3 КАРТИНОК ===== */
 .gallery-row {
     display: flex;
     gap: 30px;
@@ -594,7 +651,6 @@ a {
     color: #2a2a4a;
 }
 
-/* ===== ВСТУПИТЕЛЬНЫЙ ТЕКСТ ПОД ЗАГОЛОВКОМ ===== */
 .intro-section-text {
     font-size: 16px;
     line-height: 1.7;
@@ -611,11 +667,9 @@ a {
 }
 
 /* ===== АВАТАР + ВЫПАДАШКА ===== */
-.avatar-wrap { position: relative; }
-
 .avatar-wrap {
     position: relative;
-    padding-bottom: 8px;   /* ← добавили: зона hover теперь покрывает зазор */
+    padding-bottom: 8px;
 }
 
 .avatar-circle {
@@ -655,7 +709,9 @@ a {
     z-index: 101;
 }
 
-.avatar-wrap:hover .avatar-dropdown { display: block; }
+.avatar-wrap:hover .avatar-dropdown {
+    display: block;
+}
 
 .avatar-dropdown a,
 .avatar-dropdown button {
@@ -673,7 +729,9 @@ a {
 }
 
 .avatar-dropdown a:hover,
-.avatar-dropdown button:hover { background-color: #DDE0EC; }
+.avatar-dropdown button:hover {
+    background-color: #DDE0EC;
+}
 
 /* ===== ПРОФИЛЬ ===== */
 .profile-page {
@@ -760,9 +818,10 @@ a {
 .profile-actions {
     display: flex;
     gap: 15px;
+    align-items: center;
 }
 
-.btn-edit, .btn-share {
+.btn-edit {
     padding: 10px 24px;
     border: none;
     border-radius: 8px;
@@ -774,7 +833,7 @@ a {
     transition: background-color 0.2s;
 }
 
-.btn-edit:hover, .btn-share:hover {
+.btn-edit:hover {
     background-color: #B8C4E0;
 }
 
@@ -821,7 +880,7 @@ a {
     height: 28px;
 }
 
-.section-title {
+.profile-section-title {
     font-family: 'LavireFont', serif;
     font-size: 32px;
     padding: 30px 40px 20px;
@@ -837,6 +896,10 @@ a {
     color: #5C6B9E;
     font-size: 18px;
     padding: 40px;
+}
+
+.profile-post {
+    position: relative;
 }
 
 /* ===== ОВЕРЛЕЙ РЕДАКТИРОВАНИЯ ===== */
@@ -930,36 +993,13 @@ a {
     font-family: 'EbbeFont', serif;
 }
 
-.edit-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 30px;
-}
-
-.edit-btn {
-    padding: 12px 24px;
-    border: none;
-    border-radius: 8px;
-    background-color: #DDE0EC;
-    color: #1a1a2e;
-    font-family: inherit;
-    font-size: 15px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.edit-btn:hover {
-    background-color: #B8C4E0;
-}
-
-.file-btn {
-    display: inline-block;
-}
-
 .edit-fields {
     display: none;
     margin-bottom: 30px;
+}
+
+.edit-fields.visible {
+    display: block;
 }
 
 .edit-fields label {
@@ -997,30 +1037,6 @@ a {
 
 .btn-save:hover {
     background-color: #2a2a4a;
-}
-
-.edit-fields.visible {
-    display: block;
-}
-
-.edit-fields label {
-    display: block;
-    margin-bottom: 20px;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.edit-fields input,
-.edit-fields textarea {
-    display: block;
-    width: 100%;
-    margin-top: 8px;
-    padding: 12px;
-    border: 1px solid #B8C4E0;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 16px;
-    box-sizing: border-box;
 }
 
 .edit-success {
@@ -1123,7 +1139,6 @@ a {
     color: #5C6B9E;
 }
 
-/* Форма оплаты (симуляция) */
 .payment-simulation {
     background-color: #DDE0EC;
     border-radius: 12px;
@@ -1174,7 +1189,6 @@ a {
     flex: 1;
 }
 
-/* Согласие */
 .agree-label {
     display: flex;
     gap: 12px;
@@ -1194,7 +1208,6 @@ a {
     flex-shrink: 0;
 }
 
-/* Кнопки */
 .btn-subscribe {
     display: block;
     width: 100%;
@@ -1214,7 +1227,7 @@ a {
     background-color: #2a2a4a;
 }
 
-.btn-cancel {
+.btn-cancel-sub {
     padding: 12px 24px;
     background-color: #f3d3d3;
     color: #8a2b2b;
@@ -1226,30 +1239,20 @@ a {
     margin-top: 15px;
 }
 
-.btn-cancel:hover {
+.btn-cancel-sub:hover {
     background-color: #e8b4b4;
 }
 
-/* Сообщения */
-.subscription-success {
+.subscription-success,
+.already-subscribed {
     background-color: #d4edda;
     color: #155724;
-    padding: 12px 18px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
-.subscription-errors {
-    background-color: #f8d7da;
-    color: #721c24;
     padding: 12px 18px;
     border-radius: 8px;
     margin-bottom: 20px;
 }
 
 .already-subscribed {
-    background-color: #d4edda;
-    color: #155724;
     padding: 20px;
     border-radius: 12px;
     margin-top: 20px;
@@ -1259,6 +1262,14 @@ a {
     margin: 0 0 10px;
     font-size: 18px;
     font-weight: bold;
+}
+
+.subscription-errors {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
 }
 
 .sub-badge {
@@ -1354,7 +1365,7 @@ a {
     gap: 20px;
 }
 
-.btn-cancel {
+.btn-cancel-post {
     padding: 14px 40px;
     background-color: #DDE0EC;
     color: #1a1a2e;
@@ -1366,7 +1377,7 @@ a {
     transition: background-color 0.2s;
 }
 
-.btn-cancel:hover {
+.btn-cancel-post:hover {
     background-color: #B8C4E0;
 }
 
@@ -1420,6 +1431,31 @@ a {
     border-bottom-color: #B8C4E0;
 }
 
+.hashtag-search-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #DDE0EC;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.hashtag-search-result p {
+    margin: 0;
+    font-size: 15px;
+}
+
+.clear-search {
+    color: #5C6B9E;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.clear-search:hover {
+    text-decoration: underline;
+}
+
 /* Карточка поста */
 .post-card {
     background-color: #F8F4F0;
@@ -1449,12 +1485,6 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-
-.avatar-placeholder {
-    width: 100%;
-    height: 100%;
-    background-color: #B8C4E0;
 }
 
 .post-meta {
@@ -1493,6 +1523,29 @@ a {
     object-fit: cover;
 }
 
+.post-hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.hashtag-link {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: #DDE0EC;
+    color: #5C6B9E;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background-color 0.2s;
+}
+
+.hashtag-link:hover {
+    background-color: #B8C4E0;
+    color: #1a1a2e;
+}
+
 .post-actions {
     display: flex;
     gap: 15px;
@@ -1521,15 +1574,12 @@ a {
     height: 20px;
 }
 
-.no-posts {
-    text-align: center;
-    padding: 60px 20px;
-    color: #5C6B9E;
-    font-size: 18px;
+.like-btn.liked svg {
+    color: #e05c7a;
 }
 
-.profile-post {
-    position: relative;
+.like-btn.liked {
+    background-color: #f3d3d3;
 }
 
 .btn-delete-post {
@@ -1546,6 +1596,53 @@ a {
 
 .btn-delete-post:hover {
     background-color: #e8b4b4;
+}
+
+.btn-edit-post {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background-color: #DDE0EC;
+    color: #5C6B9E;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-edit-post:hover {
+    background-color: #B8C4E0;
+}
+
+.btn-edit-post-inline {
+    font-size: 14px;
+    color: #5C6B9E;
+    text-decoration: none;
+    margin-left: 8px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.btn-edit-post-inline:hover {
+    opacity: 1;
+}
+
+.edited-badge {
+    font-size: 12px;
+    color: #5C6B9E;
+    font-style: italic;
+    margin-left: 5px;
+}
+
+.no-posts {
+    text-align: center;
+    padding: 60px 20px;
+    color: #5C6B9E;
+    font-size: 18px;
 }
 
 /* ===== КОММЕНТАРИИ ===== */
@@ -1665,6 +1762,13 @@ a {
     margin-bottom: 15px;
 }
 
+.profile-comment .comment-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
 .btn-delete-comment {
     width: 28px;
     height: 28px;
@@ -1697,8 +1801,6 @@ a {
     font-size: 16px;
     padding: 30px;
 }
-.like-btn.liked svg { color: #e05c7a; }
-.like-btn.liked { background-color: #f3d3d3; }
 
 /* ===== АДМИН-ПАНЕЛЬ ===== */
 .admin-page {
@@ -1786,4 +1888,151 @@ a {
     padding: 12px 18px;
     border-radius: 8px;
     margin-bottom: 20px;
+}
+
+/* ===== РЕДАКТИРОВАНИЕ ПОСТА ===== */
+.current-image {
+    margin-bottom: 20px;
+}
+
+.current-image p {
+    font-size: 14px;
+    color: #5C6B9E;
+    margin-bottom: 10px;
+}
+
+/* ===== ВЫБОР ХЭШТЕГОВ ===== */
+.hashtags-select {
+    margin-bottom: 20px;
+}
+
+.hashtags-label {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #1a1a2e;
+}
+
+.hashtags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hashtag-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: #DDE0EC;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 14px;
+    color: #1a1a2e;
+}
+
+.hashtag-checkbox:hover {
+    background-color: #B8C4E0;
+}
+
+.hashtag-checkbox input[type="checkbox"] {
+    accent-color: #5C6B9E;
+    cursor: pointer;
+}
+
+.hashtag-checkbox input[type="checkbox"]:checked + span {
+    color: #5C6B9E;
+    font-weight: bold;
+}
+
+.no-hashtags {
+    color: #5C6B9E;
+    font-style: italic;
+}
+
+/* ===== АДМИН: ХЭШТЕГИ ===== */
+.hashtag-add-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.hashtag-add-form input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #B8C4E0;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.btn-add-hashtag {
+    padding: 12px 24px;
+    background-color: #5C6B9E;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-add-hashtag:hover {
+    background-color: #2a2a4a;
+}
+
+.hashtag-admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hashtag-admin-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #F8F4F0;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+.hashtag-admin-name {
+    font-weight: bold;
+    color: #5C6B9E;
+    font-size: 16px;
+}
+
+.hashtag-admin-count {
+    color: #888;
+    font-size: 13px;
+    margin-left: auto;
+    margin-right: 15px;
+}
+
+/* ===== КНОПКА ПОДПИСКИ ===== */
+.btn-follow {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: #5C6B9E;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-follow:hover {
+    background-color: #2a2a4a;
+}
+
+.btn-follow.following {
+    background-color: #DDE0EC;
+    color: #1a1a2e;
+}
+
+.btn-follow.following:hover {
+    background-color: #f3d3d3;
+    color: #8a2b2b;
 }

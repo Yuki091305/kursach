@@ -83,12 +83,18 @@
                         <div class="post-meta">
                             <span class="post-author">{{ $user->username }}</span>
                             <span class="post-time">• {{ $post->created_at_human }} назад</span>
+                            @if ($post->is_edited)
+                                <span class="edited-badge">ред.</span>
+                            @endif
                         </div>
-                        <form method="POST" action="/post/{{ $post->id }}" style="margin-left:auto;" onsubmit="return confirm('Удалить пост?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn-delete-post" title="Удалить пост">✕</button>
-                        </form>
+                        <div style="margin-left:auto; display:flex; gap:10px;">
+                            <a href="/post/{{ $post->id }}/edit" class="btn-edit-post" title="Редактировать пост">✎</a>
+                            <form method="POST" action="/post/{{ $post->id }}" onsubmit="return confirm('Удалить пост?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-delete-post" title="Удалить пост">✕</button>
+                            </form>
+                        </div>
                     </div>
 
                     @if ($post->content)
@@ -97,6 +103,15 @@
 
                     @if ($post->image)
                         <img src="/storage/posts/{{ $post->image }}" alt="Изображение" class="post-image">
+                    @endif
+
+                    <!-- Хэштеги поста -->
+                    @if ($post->hashtags->count() > 0)
+                        <div class="post-hashtags">
+                            @foreach ($post->hashtags as $hashtag)
+                                <a href="/community?hashtag={{ $hashtag->name }}" class="hashtag-link">#{{ $hashtag->name }}</a>
+                            @endforeach
+                        </div>
                     @endif
 
                     <div class="post-actions">

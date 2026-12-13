@@ -31,6 +31,24 @@
                 <!-- Текстовое поле -->
                 <textarea name="content" class="post-textarea" placeholder="Текстовое поле">{{ old('content') }}</textarea>
 
+                <!-- Хэштеги -->
+                <div class="hashtags-select">
+                    <label class="hashtags-label">Выберите хэштеги (минимум один):</label>
+                    <div class="hashtags-list">
+                        @forelse ($hashtags as $hashtag)
+                            <label class="hashtag-checkbox">
+                                <input type="checkbox" name="hashtags[]" value="{{ $hashtag->id }}"
+                                    {{ in_array($hashtag->id, old('hashtags', [])) ? 'checked' : '' }}>
+                                <span>#{{ $hashtag->name }}</span>
+                            </label>
+                        @empty
+                            <p class="no-hashtags">Хэштеги ещё не созданы администратором.</p>
+                        @endforelse
+                    </div>
+                </div>
+
+                <input type="text" name="title" value="{{ old('title', 'Новый пост') }}" style="display:none;">
+
                 <!-- Заголовок (скрытое поле, заполняется через JS или отдельное поле) -->
                 <input type="text" name="title" value="{{ old('title', 'Новый пост') }}" style="display:none;">
 

@@ -1,48 +1,40 @@
-@extends('layouts.community')
+@extends('layouts.admin')
 
-@section('title', 'Админ-панель — Coelesti')
+@section('title', 'Главная — Админ-панель')
 
 @section('content')
 
-    <main class="admin-page">
-        <h1 class="section-title">Админ-панель</h1>
+    <h1 class="admin-page-title">Главная</h1>
 
-        @if (session('success'))
-            <div class="admin-success">{{ session('success') }}</div>
-        @endif
-
-        @if (session('error'))
-            <div class="admin-error">{{ session('error') }}</div>
-        @endif
-
-        <div class="admin-stats">
-            <div class="stat-card">
+    <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">👥</div>
+            <div class="admin-stat-info">
                 <h3>Пользователей</h3>
                 <p>{{ $usersCount }}</p>
             </div>
-            <div class="stat-card">
+        </div>
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">📝</div>
+            <div class="admin-stat-info">
                 <h3>Постов</h3>
                 <p>{{ $postsCount }}</p>
             </div>
         </div>
-
-        <h2 class="section-title">Последние пользователи</h2>
-        <div class="admin-users">
-            @foreach ($users as $user)
-                <div class="admin-user-row">
-                    <span>{{ $user->username }} ({{ $user->email }})</span>
-                    @if (!$user->is_admin)
-                        <form method="POST" action="/admin/user/{{ $user->id }}" onsubmit="return confirm('Удалить пользователя?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn-delete">Удалить</button>
-                        </form>
-                    @else
-                        <span class="admin-badge">Админ</span>
-                    @endif
-                </div>
-            @endforeach
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">💬</div>
+            <div class="admin-stat-info">
+                <h3>Комментариев</h3>
+                <p>{{ $commentsCount }}</p>
+            </div>
         </div>
-    </main>
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">#️⃣</div>
+            <div class="admin-stat-info">
+                <h3>Хэштегов</h3>
+                <p>{{ $hashtagsCount }}</p>
+            </div>
+        </div>
+    </div>
 
 @endsection

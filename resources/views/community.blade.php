@@ -7,10 +7,16 @@
     <main class="community-page">
         <!-- Вкладки -->
         <div class="community-tabs">
-            <a href="/community" class="tab active">Для вас</a>
-            <a href="/community?tab=following" class="tab">Подписки</a>
+            <a href="/community" class="tab {{ !request('tab') ? 'active' : '' }}">Для вас</a>
+            <a href="/community?tab=following" class="tab {{ request('tab') === 'following' ? 'active' : '' }}">Подписки</a>
         </div>
 
+        @if (request('hashtag'))
+            <div class="hashtag-search-result">
+                <p>Поиск по хэштегу: <strong>#{{ request('hashtag') }}</strong></p>
+                <a href="/community" class="clear-search">✕ Сбросить</a>
+            </div>
+        @endif
         <!-- Лента постов -->
         <div class="posts-feed">
             @forelse ($posts as $post)
@@ -25,8 +31,14 @@
                             @endif
                         </div>
                         <div class="post-meta">
-                            <a href="/profile/{{ $post->user->username }}" class="post-author">{{ $post->user->username }}</a>
+                            <a href="/profile/{{ $post->user->id }}" class="post-author">{{ $post->user->username }}</a>
                             <span class="post-time">• {{ $post->created_at_human }} назад</span>
+                            @if ($post->is_edited)
+                                <span class="edited-badge">ред.</span>
+                            @endif
+                            @if ($post->user_id === auth()->id())
+                                <a href="/post/{{ $post->id }}/edit" class="btn-edit-post-inline" title="Редактировать">✎</a>
+                            @endif
                         </div>
                     </div>
 
@@ -37,6 +49,15 @@
 
                     @if ($post->image)
                         <img src="/storage/posts/{{ $post->image }}" alt="Изображение поста" class="post-image">
+                    @endif
+
+                    <!-- Хэштеги поста -->
+                    @if ($post->hashtags->count() > 0)
+                        <div class="post-hashtags">
+                            @foreach ($post->hashtags as $hashtag)
+                                <a href="/community?hashtag={{ $hashtag->name }}" class="hashtag-link">#{{ $hashtag->name }}</a>
+                            @endforeach
+                        </div>
                     @endif
 
                     <!-- Иконки действий -->

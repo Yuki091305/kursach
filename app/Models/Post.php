@@ -16,6 +16,11 @@ class Post extends Model
         'image',
         'likes_count',
         'comments_count',
+        'is_edited',
+    ];
+
+    protected $casts = [
+        'is_edited' => 'boolean',
     ];
 
     public function user()
@@ -23,17 +28,16 @@ class Post extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function likes()
-    {
-        return $this->belongsToMany(User::class, 'post_likes')->withTimestamps();
-    }
-
     public function comments()
     {
         return $this->hasMany(Comment::class);
     }
 
-    // Форматирование времени ("1ч назад", "2д назад")
+    public function likes()
+    {
+        return $this->belongsToMany(User::class, 'post_likes')->withTimestamps();
+    }
+
     public function getCreatedAtHumanAttribute()
     {
         $diff = now()->diff($this->created_at);
@@ -44,5 +48,10 @@ class Post extends Model
         if ($diff->h > 0) return $diff->h . 'ч';
         if ($diff->i > 0) return $diff->i . 'м';
         return 'только что';
+    }
+
+    public function hashtags()
+    {
+        return $this->belongsToMany(Hashtag::class, 'post_hashtag')->withTimestamps();
     }
 }
